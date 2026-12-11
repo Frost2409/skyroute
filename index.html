@@ -54,6 +54,12 @@ main{max-width:980px;margin:0 auto;padding:24px 18px 30px}.eyebrow{font-size:10p
 .detail-cell{background:#0b0d11;border:1px solid var(--line);border-radius:11px;padding:11px}
 .detail-cell small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}
 .detail-cell b{font-size:13px}
+.aircraft-expanded{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);animation:expandIn .18s ease-out}
+.aircraft-expanded h3{font-size:13px;letter-spacing:.04em;margin:16px 0 8px;color:var(--gold)}
+.aircraft-expanded h3:first-child{margin-top:0}
+.aircraft-expanded .detail-cell b{font-weight:600;color:#d7dbe2}
+.aircraft-expanded .detail-cell .unverified{color:#aab1bd;font-weight:500}
+@keyframes expandIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:520px){.hangar-tools{grid-template-columns:1fr}.hangar-tools .wide{grid-column:auto}}
 
 @media(min-width:700px){main{padding-top:35px}.grid{grid-template-columns:repeat(4,1fr)}.primary{padding:30px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.two .card{margin:0}.hero{padding:36px 0 30px}}
@@ -148,7 +154,6 @@ main{max-width:980px;margin:0 auto;padding:24px 18px 30px}.eyebrow{font-size:10p
     <div id="aircraftList" class="aircraft-list"></div>
     <div class="note">Catalogo iniziale: contiene solo alcune voci dimostrative. Non rappresenta ancora l'elenco completo di MSFS 2024. Le informazioni non verificate restano indicate come “Da verificare”. Puoi aggiungere anche aerei di terze parti o personalizzati.</div>
   </div>
-  <div class="card" id="aircraftDetail" style="display:none"></div>
   <div class="card" id="addAircraftPanel" style="display:none">
     <div class="sectionhead" style="margin-top:0"><h2>Aggiungi al catalogo</h2><span>Voce personale</span></div>
     <div class="field"><label for="newAirName">Nome / modello *</label><input id="newAirName" placeholder="Es. Airbus A320neo"></div>
@@ -221,6 +226,7 @@ const initialAircraft=[
 ];
 let aircraftCatalog=loadAircraft();
 let hangarView='all';
+let expandedAircraftId=null;
 function loadAircraft(){
  try{
   const saved=localStorage.getItem(AIRCRAFT_KEY);
@@ -265,30 +271,28 @@ function renderAircraft(){
    <div class="aircraft-top"><div style="display:flex;gap:12px;min-width:0"><div class="aircraft-symbol">✈</div><div><div class="aircraft-name">${escapeHTML(a.name)}</div><div class="aircraft-meta">${escapeHTML(a.maker||'Produttore non indicato')} · ${escapeHTML(a.type)}</div><div class="aircraft-meta">${escapeHTML(a.developer||'Sviluppatore da verificare')}</div><div class="aircraft-meta">Edizione: ${escapeHTML(a.edition||'Da verificare')}</div></div></div>
    <button class="starbtn" aria-label="Preferito" onclick="toggleFavorite('${a.id}')">${a.favorite?'★':'☆'}</button></div>
    <div class="aircraft-tags"><span class="chip">${a.owned?'Di proprietà':'Proprietà non confermata'}</span><span class="chip">${a.installed?'Installato':'Installazione non confermata'}</span>${a.custom?'<span class="chip">Aggiunto da te</span>':''}</div>
-   <div class="aircraft-actions"><button class="smallbtn" onclick="showAircraftDetail('${a.id}')">Scheda aeromobile</button><button class="smallbtn ${a.owned?'selected':''}" onclick="toggleAircraftFlag('${a.id}','owned')">${a.owned?'✓ Proprietà':'＋ Proprietà'}</button><button class="smallbtn ${a.installed?'selected':''}" onclick="toggleAircraftFlag('${a.id}','installed')">${a.installed?'✓ Installato':'＋ Installato'}</button></div>
+   <div class="aircraft-actions"><button class="smallbtn ${expandedAircraftId===a.id?'selected':''}" aria-expanded="${expandedAircraftId===a.id}" onclick="toggleAircraftDetail('${a.id}')">${expandedAircraftId===a.id?'Nascondi scheda tecnica':'Scheda tecnica'}</button><button class="smallbtn ${a.owned?'selected':''}" onclick="toggleAircraftFlag('${a.id}','owned')">${a.owned?'✓ Proprietà':'＋ Proprietà'}</button><button class="smallbtn ${a.installed?'selected':''}" onclick="toggleAircraftFlag('${a.id}','installed')">${a.installed?'✓ Installato':'＋ Installato'}</button></div>
+   ${expandedAircraftId===a.id?renderAircraftTechnicalCard(a):''}
   </article>`).join(''):'<div class="empty-state">Nessun aeromobile trovato con questi filtri.</div>';
  updateHangarStats();
 }
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toggleFavorite(id){const a=aircraftCatalog.find(x=>x.id===id);if(!a)return;a.favorite=!a.favorite;saveAircraft();renderAircraft();toast(a.favorite?'Aggiunto ai preferiti.':'Rimosso dai preferiti.')}
 function toggleAircraftFlag(id,flag){const a=aircraftCatalog.find(x=>x.id===id);if(!a)return;a[flag]=!a[flag];saveAircraft();renderAircraft()}
-function showAircraftDetail(id){
- const a=aircraftCatalog.find(x=>x.id===id);if(!a)return;
- const box=document.getElementById('aircraftDetail');box.style.display='block';
- box.innerHTML=`<div class="sectionhead" style="margin-top:0"><h2>Scheda tecnica</h2><span class="chip">In costruzione</span></div>
- <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><div class="aircraft-symbol" style="width:68px;height:68px;font-size:32px">✈</div><div><div class="eyebrow">${escapeHTML(a.maker||'Produttore')}</div><h2 style="margin:3px 0">${escapeHTML(a.name)}</h2><div class="aircraft-meta">${escapeHTML(a.type)}</div></div></div>
- <div class="detail-grid">
-  <div class="detail-cell"><small>Produttore</small><b>${escapeHTML(a.maker||'Da inserire')}</b></div>
-  <div class="detail-cell"><small>Sviluppatore add-on</small><b>${escapeHTML(a.developer||'Da verificare')}</b></div>
-  <div class="detail-cell"><small>Avionica / FMS</small><b>${escapeHTML(a.avionics||'Da verificare')}</b></div>
-  <div class="detail-cell"><small>Categoria</small><b>${escapeHTML(a.type)}</b></div>
-  <div class="detail-cell"><small>Edizione MSFS 2024</small><b>${escapeHTML(a.edition||'Da verificare')}</b></div>
-  <div class="detail-cell"><small>Proprietà</small><b>${a.owned?'Sì':'Non confermata'}</b></div>
-  <div class="detail-cell"><small>Installazione</small><b>${a.installed?'Sì':'Non confermata'}</b></div>
- </div>
- <div class="note">Disponibilità per edizione ricavata dalla tabella ufficiale Microsoft. Sviluppatore e dati prestazionali (dimensioni, motori, carburante, autonomia, velocità, quote e requisiti pista) saranno completati solo dopo verifica della variante esatta. Non inseriamo valori stimati o inventati.</div>
- <button class="btn secondary" onclick="document.getElementById('aircraftDetail').style.display='none'">Chiudi scheda</button>`;
- box.scrollIntoView({behavior:'smooth',block:'start'});
+function toggleAircraftDetail(id){expandedAircraftId=expandedAircraftId===id?null:id;renderAircraft()}
+function renderAircraftTechnicalCard(a){
+ const pending='Da verificare direttamente in MSFS 2024';
+ const sections=[
+  {title:'Identificazione nel simulatore',items:[['Variante esatta',a.simVariant||pending],['Sviluppatore / modello MSFS',a.developer||pending],['Edizione o pacchetto',a.edition||pending],['Versione del contenuto',a.simContentVersion||pending]]},
+  {title:'Motori e propulsione',items:[['Tipo e modello motore',pending],['Numero di motori',pending],['Potenza / spinta',pending],['Elica / rotore e configurazione',pending],['Limiti operativi motore',pending]]},
+  {title:'Prestazioni in MSFS 2024',items:[['Velocità di stallo',pending],['Velocità di avvicinamento',pending],['Velocità di crociera',pending],['Velocità massima',pending],['Rateo di salita',pending],['Quota operativa / massima',pending],['Autonomia simulata',pending],['Distanza di decollo e atterraggio',pending]]},
+  {title:'Pesi, dimensioni e carburante',items:[['Peso a vuoto',pending],['Peso massimo al decollo',pending],['Carico utile',pending],['Apertura alare / dimensioni',pending],['Capacità carburante',pending],['Tipo di carburante previsto',pending],['Consumo indicativo nel simulatore',pending]]},
+  {title:'Avionica, FMS e autopilota',items:[['Suite avionica installata',a.avionics||pending],['FMS / computer di navigazione',pending],['Modalità autopilota disponibili',pending],['Autothrottle / autothrust',pending],['Approach e autoland',pending],['Funzioni GPS / NAV / COM',pending]]},
+  {title:'Sistemi e funzioni simulate',items:[['Elettrico',pending],['Idraulico',pending],['Pressurizzazione e climatizzazione',pending],['Antighiaccio',pending],['Carrello e freni',pending],['Flap, trim e superfici di controllo',pending],['Funzioni speciali dell’aeromobile',pending]]},
+  {title:'Procedure utilizzabili nel gioco',items:[['Avviamento',pending],['Rullaggio e controlli',pending],['Decollo',pending],['Crociera',pending],['Discesa e avvicinamento',pending],['Atterraggio e spegnimento',pending]]}
+ ];
+ const grid=items=>`<div class="detail-grid">${items.map(([label,value])=>`<div class="detail-cell"><small>${escapeHTML(label)}</small><b class="unverified">${escapeHTML(value)}</b></div>`).join('')}</div>`;
+ return `<section class="aircraft-expanded" aria-label="Scheda tecnica estesa"><div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px"><b>Scheda tecnica · ${escapeHTML(a.name)}</b><span class="chip">Dati MSFS da verificare</span></div>${sections.map(sec=>`<h3>${escapeHTML(sec.title)}</h3>${grid(sec.items)}`).join('')}<div class="note">Questa scheda è predisposta per i dati della specifica versione dell’aeromobile in Microsoft Flight Simulator 2024. I campi non ancora verificati restano dichiarati come tali: non vengono sostituiti con specifiche dell’aereo reale o stime. Le funzioni avioniche e di sistema saranno indicate come disponibili, parziali o non presenti solo dopo verifica nel simulatore.</div><div class="aircraft-meta">Fonte prevista: comportamento e dati dell’aeromobile in MSFS 2024; documentazione SDK Microsoft usata solo per comprendere la struttura dei dati, non per attribuire valori al singolo aereo.</div></section>`;
 }
 function openAddAircraft(){document.getElementById('addAircraftPanel').style.display='block';document.getElementById('newAirName').focus();document.getElementById('addAircraftPanel').scrollIntoView({behavior:'smooth',block:'start'})}
 function closeAddAircraft(){document.getElementById('addAircraftPanel').style.display='none'}

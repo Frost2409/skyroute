@@ -1,12 +1,10 @@
-SKYROUTE 0.4.3 – AGGIORNAMENTO HANGAR
+SkyRoute 0.4.4 – Schede tecniche espandibili
 
-Contenuto: index.html, sw.js, manifest e icone.
+Aggiornamenti:
+- Le schede tecniche si espandono direttamente dentro la scheda dell’aeromobile, verso il basso.
+- Nessuno scroll automatico e nessuna schermata separata.
+- Struttura tecnica completa predisposta per tutti gli aeromobili: motori, prestazioni, pesi, carburante, avionica, autopilota, sistemi e procedure.
+- I valori non verificati nel singolo aeromobile di MSFS 2024 sono esplicitamente indicati come da verificare: non vengono inventati o sostituiti con specifiche reali.
+- Conservati i dati personali già salvati nel catalogo locale.
 
-Novità:
-- Catalogo iniziale ampliato con aeromobili elencati nella FAQ ufficiale Microsoft Flight Simulator 2024.
-- Nuovo filtro per edizione (Standard, Deluxe, Premium Deluxe, Aviator).
-- Schede con indicazione dell'edizione e fonte generale Microsoft.
-- Migrazione sicura del catalogo locale: mantiene preferiti, proprietà, installazione e voci personalizzate già salvate.
-- I dati tecnici non verificati restano indicati come da verificare.
-
-Installazione: sostituire i file del repository con quelli contenuti nello ZIP, mantenendo la cartella icons.
+Installazione: sostituire i file del repository con quelli inclusi, mantenendo la cartella icons, poi eseguire Commit changes.
