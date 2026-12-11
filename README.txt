@@ -1,24 +1,24 @@
-# SkyRoute 0.3 — fondamenta PWA
+SKYROUTE 0.4 — Hangar e catalogo locale
 
-Questa versione mantiene la schermata e la barra inferiore approvate nella 0.2 e aggiunge:
-- manifest PWA;
-- icone dell'app;
-- service worker con cache della struttura iniziale;
-- predisposizione per installazione su Android/iPhone/PC quando pubblicata su un indirizzo HTTPS.
+Carica il CONTENUTO di questa cartella nella radice del repository GitHub (non la cartella contenitore).
 
-## Prova locale
-Apri `index.html` per una prova nel browser. In apertura come file locale il service worker e l'installazione PWA non funzionano: è normale.
+File:
+- index.html
+- manifest.webmanifest
+- sw.js
+- README.txt
+- icons/icon-192.png
+- icons/icon-512.png
 
-## Pubblicazione gratuita con GitHub Pages
-1. Crea un repository GitHub chiamato `skyroute`.
-2. Estrai tutti i file dello ZIP.
-3. Carica `index.html`, `manifest.webmanifest`, `sw.js` e la cartella `icons` nella radice del repository.
-4. In GitHub: Settings → Pages → Deploy from a branch → `main` → `/ (root)` → Save.
-5. Attendi la pubblicazione e apri l'indirizzo HTTPS generato.
+Novità:
+- catalogo Hangar ricercabile e filtrabile;
+- preferiti;
+- stato proprietà/installazione modificabile;
+- aggiunta manuale di aeromobili;
+- schede con dati identificativi e campi tecnici da verificare;
+- salvataggio locale nel browser tramite localStorage.
 
-Su Android, apri il sito con Chrome e usa il menu ⋮ → Aggiungi a schermata Home / Installa app.
-Su iPhone, apri il sito con Safari → Condividi → Aggiungi alla schermata Home.
-
-## Stato delle funzioni
-Questa è una base tecnica: schermate e interazioni già presenti restano dimostrative. Non ci sono ancora database, account, sincronizzazione cloud, mappe reali o calcoli aeronautici.
-Il service worker memorizza la struttura dell'app per riaprirla offline; non è ancora un sistema di salvataggio dei voli o dei dati personali.
+Limiti attuali:
+- catalogo iniziale parziale e dimostrativo, non elenco completo di MSFS 2024;
+- nessuna sincronizzazione tra dispositivi: i dati locali restano sul dispositivo/browser in cui vengono inseriti;
+- non sono ancora presenti prestazioni tecniche certificate/verificate, conteggio automatico dei voli o collegamento al FMS.

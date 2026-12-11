@@ -33,6 +33,29 @@ main{max-width:980px;margin:0 auto;padding:24px 18px 30px}.eyebrow{font-size:10p
 .note{font-size:12px;color:var(--muted);border-left:2px solid var(--gold);padding:9px 12px;background:#111317;border-radius:0 10px 10px 0;margin:13px 0}
 .listrow{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.listrow:last-child{border:0}.muted{color:var(--muted)}.chip{display:inline-block;border:1px solid var(--line);border-radius:100px;padding:4px 8px;color:#c8cdd5;font-size:10px}
 .toast{position:fixed;top:75px;left:50%;transform:translateX(-50%);background:#e8e9eb;color:#101216;padding:10px 15px;border-radius:12px;z-index:30;font-size:13px;display:none;box-shadow:0 8px 35px #0008}
+
+.hangar-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.hangar-tools .field{margin:0}
+.hangar-tools .wide{grid-column:1/-1}
+.searchbar{width:100%;background:#090a0d;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:13px}
+.aircraft-list{display:grid;gap:10px;margin-top:14px}
+.aircraft-card{background:linear-gradient(145deg,#15181e,#0f1115);border:1px solid var(--line);border-radius:16px;padding:15px}
+.aircraft-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.aircraft-symbol{width:54px;height:54px;border:1px solid #444b56;border-radius:13px;display:grid;place-items:center;font-size:26px;flex-shrink:0;background:#0b0d11}
+.aircraft-name{font-size:16px;font-weight:750;margin:0 0 3px}
+.aircraft-meta{font-size:12px;color:var(--muted)}
+.aircraft-tags{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0}
+.aircraft-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.smallbtn{border:1px solid var(--line);background:#0b0d11;color:var(--text);border-radius:10px;padding:8px 10px;font-size:12px}
+.smallbtn.selected{border-color:var(--gold);color:var(--gold)}
+.starbtn{border:0;background:transparent;color:var(--gold);font-size:23px;padding:0 4px}
+.empty-state{border:1px dashed #454b55;border-radius:14px;padding:20px;text-align:center;color:var(--muted)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.detail-cell{background:#0b0d11;border:1px solid var(--line);border-radius:11px;padding:11px}
+.detail-cell small{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}
+.detail-cell b{font-size:13px}
+@media(max-width:520px){.hangar-tools{grid-template-columns:1fr}.hangar-tools .wide{grid-column:auto}}
+
 @media(min-width:700px){main{padding-top:35px}.grid{grid-template-columns:repeat(4,1fr)}.primary{padding:30px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.two .card{margin:0}.hero{padding:36px 0 30px}}
 @media(max-width:430px){.formgrid{grid-template-columns:1fr}.route-summary{grid-template-columns:repeat(3,1fr)}.stat{padding:9px}.stat strong{font-size:16px}}
 </style>
@@ -95,8 +118,50 @@ main{max-width:980px;margin:0 auto;padding:24px 18px 30px}.eyebrow{font-size:10p
 </section>
 
 <section class="page" id="hangar">
-  <div class="hero"><div class="eyebrow">La tua flotta</div><h1>Hangar</h1><p>Catalogo aeromobili, preferiti e schede tecniche.</p></div>
-  <div class="card"><div class="field"><label for="airSearch">Cerca aeromobile</label><input id="airSearch" placeholder="Nome, modello o produttore"></div><div class="listrow"><span>Boeing 787-10</span><span class="muted">Aereo di linea</span></div><div class="listrow"><span>Airbus A320neo</span><span class="muted">Aereo di linea</span></div><div class="listrow"><span>Cessna 172 Skyhawk</span><span class="muted">Aviazione generale</span></div><div class="note">Catalogo iniziale dimostrativo. Aerei e add-on potranno essere aggiunti e configurati anche manualmente.</div></div>
+  <div class="hero"><div class="eyebrow">La tua flotta</div><h1>Hangar</h1><p>Il catalogo personale degli aeromobili che utilizzi in Microsoft Flight Simulator 2024.</p></div>
+  <div class="grid" style="margin-bottom:18px">
+    <div class="mini"><div class="ico">✈</div><b id="hangarCount">3</b><small>Aeromobili nel catalogo</small></div>
+    <div class="mini"><div class="ico">★</div><b id="favoriteCount">0</b><small>Preferiti</small></div>
+    <div class="mini"><div class="ico">✓</div><b id="ownedCount">0</b><small>Di tua proprietà</small></div>
+    <div class="mini"><div class="ico">▣</div><b id="installedCount">0</b><small>Installati</small></div>
+  </div>
+  <div class="card">
+    <div class="sectionhead" style="margin-top:0"><h2>I tuoi più utilizzati</h2><span>Si aggiornerà con il Diario</span></div>
+    <div class="note">Gli aerei più utilizzati verranno calcolati automaticamente quando registrerai i voli. Per ora non mostriamo classifiche inventate.</div>
+    <div id="topAircraft" class="empty-state">Non ci sono ancora voli registrati.</div>
+  </div>
+  <div class="card">
+    <div class="sectionhead" style="margin-top:0"><h2>Catalogo aeromobili</h2><span id="catalogResultCount">3 risultati</span></div>
+    <div class="field"><label for="airSearch">Cerca per nome, modello o produttore</label><input class="searchbar" id="airSearch" placeholder="Es. Boeing, 787, Cessna" oninput="renderAircraft()"></div>
+    <div class="hangar-tools">
+      <div class="field"><label for="airTypeFilter">Categoria</label><select id="airTypeFilter" onchange="renderAircraft()"><option value="">Tutte le categorie</option><option>Aerei di linea</option><option>Aviazione generale</option><option>Business jet</option><option>Turboprop</option><option>Elicotteri</option><option>Militari</option></select></div>
+      <div class="field"><label for="airDevFilter">Sviluppatore</label><select id="airDevFilter" onchange="renderAircraft()"><option value="">Tutti</option><option>Asobo / Microsoft</option><option>Terze parti</option><option>Personalizzato</option><option>Da verificare</option></select></div>
+      <div class="field"><label for="airOwnershipFilter">Disponibilità</label><select id="airOwnershipFilter" onchange="renderAircraft()"><option value="">Tutte</option><option value="owned">Di mia proprietà</option><option value="installed">Installati</option><option value="notowned">Non di mia proprietà</option></select></div>
+      <div class="field"><label for="airSort">Ordina</label><select id="airSort" onchange="renderAircraft()"><option value="name">Nome A–Z</option><option value="favorites">Preferiti prima</option></select></div>
+    </div>
+    <div class="aircraft-actions">
+      <button class="smallbtn selected" id="showAllBtn" onclick="setHangarView('all')">Tutti</button>
+      <button class="smallbtn" id="showFavoritesBtn" onclick="setHangarView('favorites')">★ Preferiti</button>
+      <button class="smallbtn" onclick="openAddAircraft()">＋ Aggiungi aeromobile</button>
+    </div>
+    <div id="aircraftList" class="aircraft-list"></div>
+    <div class="note">Catalogo iniziale: contiene solo alcune voci dimostrative. Non rappresenta ancora l'elenco completo di MSFS 2024. Le informazioni non verificate restano indicate come “Da verificare”. Puoi aggiungere anche aerei di terze parti o personalizzati.</div>
+  </div>
+  <div class="card" id="aircraftDetail" style="display:none"></div>
+  <div class="card" id="addAircraftPanel" style="display:none">
+    <div class="sectionhead" style="margin-top:0"><h2>Aggiungi al catalogo</h2><span>Voce personale</span></div>
+    <div class="field"><label for="newAirName">Nome / modello *</label><input id="newAirName" placeholder="Es. Airbus A320neo"></div>
+    <div class="formgrid">
+      <div class="field"><label for="newAirMaker">Produttore</label><input id="newAirMaker" placeholder="Es. Airbus"></div>
+      <div class="field"><label for="newAirType">Categoria</label><select id="newAirType"><option>Aerei di linea</option><option>Aviazione generale</option><option>Business jet</option><option>Turboprop</option><option>Elicotteri</option><option>Militari</option></select></div>
+      <div class="field"><label for="newAirDev">Sviluppatore</label><select id="newAirDev"><option>Da verificare</option><option>Asobo / Microsoft</option><option>Terze parti</option><option>Personalizzato</option></select></div>
+      <div class="field"><label for="newAirAvionics">Avionica / FMS</label><input id="newAirAvionics" placeholder="Es. Garmin G1000, FMC..."></div>
+    </div>
+    <div class="field"><label><input type="checkbox" id="newAirOwned" style="width:auto"> Di mia proprietà</label></div>
+    <div class="field"><label><input type="checkbox" id="newAirInstalled" style="width:auto"> Installato nel simulatore</label></div>
+    <div class="aircraft-actions"><button class="btn gold" onclick="saveNewAircraft()">Salva aeromobile</button><button class="btn secondary" onclick="closeAddAircraft()">Annulla</button></div>
+    <div class="note">Questa voce verrà salvata su questo dispositivo. La sincronizzazione tra telefono e PC arriverà con il sistema account/database.</div>
+  </div>
 </section>
 
 <section class="page" id="diary">
@@ -125,8 +190,79 @@ function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t
 function generatePlan(){const a=document.getElementById('aircraft').value, f=document.getElementById('from').value.trim(), t=document.getElementById('to').value.trim();if(!a||!f||!t){toast('Seleziona un aeromobile e inserisci partenza e destinazione.');return}document.getElementById('proposal').style.display='block';toast('Bozza creata: i calcoli reali saranno collegati successivamente.');document.getElementById('proposal').scrollIntoView({behavior:'smooth',block:'start'})}
 </script>
 <script>
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='hangar')renderAircraft()}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function generatePlan(){const a=document.getElementById('aircraft').value, f=document.getElementById('from').value.trim(), t=document.getElementById('to').value.trim();if(!a||!f||!t){toast('Seleziona un aeromobile e inserisci partenza e destinazione.');return}document.getElementById('proposal').style.display='block';toast('Bozza creata: i calcoli reali saranno collegati successivamente.');document.getElementById('proposal').scrollIntoView({behavior:'smooth',block:'start'})}
+
+const AIRCRAFT_KEY='skyroute_aircraft_catalog_v1';
+const initialAircraft=[
+ {id:'a78710',name:'787-10 Dreamliner',maker:'Boeing',type:'Aerei di linea',developer:'Da verificare',avionics:'Da verificare',source:'Voce iniziale dimostrativa',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'aa320neo',name:'A320neo',maker:'Airbus',type:'Aerei di linea',developer:'Da verificare',avionics:'Da verificare',source:'Voce iniziale dimostrativa',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'ac172',name:'Cessna 172 Skyhawk',maker:'Cessna',type:'Aviazione generale',developer:'Da verificare',avionics:'Da verificare',source:'Voce iniziale dimostrativa',favorite:false,owned:false,installed:false,custom:false,flights:0}
+];
+let aircraftCatalog=loadAircraft();
+let hangarView='all';
+function loadAircraft(){try{const saved=localStorage.getItem(AIRCRAFT_KEY);if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))return parsed}}catch(e){}return initialAircraft.map(a=>({...a}))}
+function saveAircraft(){try{localStorage.setItem(AIRCRAFT_KEY,JSON.stringify(aircraftCatalog))}catch(e){toast('Impossibile salvare i dati nel browser.')}updateHangarStats()}
+function updateHangarStats(){
+ const el=(id,v)=>{const n=document.getElementById(id);if(n)n.textContent=v};
+ el('hangarCount',aircraftCatalog.length);
+ el('favoriteCount',aircraftCatalog.filter(a=>a.favorite).length);
+ el('ownedCount',aircraftCatalog.filter(a=>a.owned).length);
+ el('installedCount',aircraftCatalog.filter(a=>a.installed).length);
 }
+function setHangarView(view){hangarView=view;document.getElementById('showAllBtn').classList.toggle('selected',view==='all');document.getElementById('showFavoritesBtn').classList.toggle('selected',view==='favorites');renderAircraft()}
+function renderAircraft(){
+ const list=document.getElementById('aircraftList');if(!list)return;
+ const q=(document.getElementById('airSearch')?.value||'').trim().toLowerCase();
+ const type=document.getElementById('airTypeFilter')?.value||'';
+ const dev=document.getElementById('airDevFilter')?.value||'';
+ const own=document.getElementById('airOwnershipFilter')?.value||'';
+ const sort=document.getElementById('airSort')?.value||'name';
+ let rows=aircraftCatalog.filter(a=>{
+  const match=[a.name,a.maker,a.type,a.developer,a.avionics].join(' ').toLowerCase().includes(q);
+  const ownMatch=own===''||(own==='owned'&&a.owned)||(own==='installed'&&a.installed)||(own==='notowned'&&!a.owned);
+  return match&&(!type||a.type===type)&&(!dev||a.developer===dev)&&ownMatch&&(hangarView!=='favorites'||a.favorite);
+ });
+ rows.sort((a,b)=>sort==='favorites'?(Number(b.favorite)-Number(a.favorite)||a.name.localeCompare(b.name)):a.name.localeCompare(b.name));
+ document.getElementById('catalogResultCount').textContent=rows.length+' risultati';
+ list.innerHTML=rows.length?rows.map(a=>`
+  <article class="aircraft-card">
+   <div class="aircraft-top"><div style="display:flex;gap:12px;min-width:0"><div class="aircraft-symbol">✈</div><div><div class="aircraft-name">${escapeHTML(a.name)}</div><div class="aircraft-meta">${escapeHTML(a.maker||'Produttore non indicato')} · ${escapeHTML(a.type)}</div><div class="aircraft-meta">${escapeHTML(a.developer||'Sviluppatore da verificare')}</div></div></div>
+   <button class="starbtn" aria-label="Preferito" onclick="toggleFavorite('${a.id}')">${a.favorite?'★':'☆'}</button></div>
+   <div class="aircraft-tags"><span class="chip">${a.owned?'Di proprietà':'Proprietà non confermata'}</span><span class="chip">${a.installed?'Installato':'Installazione non confermata'}</span>${a.custom?'<span class="chip">Aggiunto da te</span>':''}</div>
+   <div class="aircraft-actions"><button class="smallbtn" onclick="showAircraftDetail('${a.id}')">Scheda aeromobile</button><button class="smallbtn ${a.owned?'selected':''}" onclick="toggleAircraftFlag('${a.id}','owned')">${a.owned?'✓ Proprietà':'＋ Proprietà'}</button><button class="smallbtn ${a.installed?'selected':''}" onclick="toggleAircraftFlag('${a.id}','installed')">${a.installed?'✓ Installato':'＋ Installato'}</button></div>
+  </article>`).join(''):'<div class="empty-state">Nessun aeromobile trovato con questi filtri.</div>';
+ updateHangarStats();
+}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleFavorite(id){const a=aircraftCatalog.find(x=>x.id===id);if(!a)return;a.favorite=!a.favorite;saveAircraft();renderAircraft();toast(a.favorite?'Aggiunto ai preferiti.':'Rimosso dai preferiti.')}
+function toggleAircraftFlag(id,flag){const a=aircraftCatalog.find(x=>x.id===id);if(!a)return;a[flag]=!a[flag];saveAircraft();renderAircraft()}
+function showAircraftDetail(id){
+ const a=aircraftCatalog.find(x=>x.id===id);if(!a)return;
+ const box=document.getElementById('aircraftDetail');box.style.display='block';
+ box.innerHTML=`<div class="sectionhead" style="margin-top:0"><h2>Scheda tecnica</h2><span class="chip">In costruzione</span></div>
+ <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px"><div class="aircraft-symbol" style="width:68px;height:68px;font-size:32px">✈</div><div><div class="eyebrow">${escapeHTML(a.maker||'Produttore')}</div><h2 style="margin:3px 0">${escapeHTML(a.name)}</h2><div class="aircraft-meta">${escapeHTML(a.type)}</div></div></div>
+ <div class="detail-grid">
+  <div class="detail-cell"><small>Produttore</small><b>${escapeHTML(a.maker||'Da inserire')}</b></div>
+  <div class="detail-cell"><small>Sviluppatore add-on</small><b>${escapeHTML(a.developer||'Da verificare')}</b></div>
+  <div class="detail-cell"><small>Avionica / FMS</small><b>${escapeHTML(a.avionics||'Da verificare')}</b></div>
+  <div class="detail-cell"><small>Categoria</small><b>${escapeHTML(a.type)}</b></div>
+  <div class="detail-cell"><small>Proprietà</small><b>${a.owned?'Sì':'Non confermata'}</b></div>
+  <div class="detail-cell"><small>Installazione</small><b>${a.installed?'Sì':'Non confermata'}</b></div>
+ </div>
+ <div class="note">I dati prestazionali (dimensioni, motori, carburante, autonomia, velocità, quote e requisiti pista) saranno aggiunti solo dopo verifica della variante esatta dell'aeromobile. Non inseriamo valori stimati o inventati.</div>
+ <button class="btn secondary" onclick="document.getElementById('aircraftDetail').style.display='none'">Chiudi scheda</button>`;
+ box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function openAddAircraft(){document.getElementById('addAircraftPanel').style.display='block';document.getElementById('newAirName').focus();document.getElementById('addAircraftPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+function closeAddAircraft(){document.getElementById('addAircraftPanel').style.display='none'}
+function saveNewAircraft(){
+ const name=document.getElementById('newAirName').value.trim();if(!name){toast('Inserisci almeno il nome o modello.');return}
+ const id='custom_'+Date.now();
+ aircraftCatalog.push({id,name,maker:document.getElementById('newAirMaker').value.trim(),type:document.getElementById('newAirType').value,developer:document.getElementById('newAirDev').value,avionics:document.getElementById('newAirAvionics').value.trim()||'Da verificare',source:'Inserito manualmente dall’utente',favorite:false,owned:document.getElementById('newAirOwned').checked,installed:document.getElementById('newAirInstalled').checked,custom:true,flights:0});
+ saveAircraft();['newAirName','newAirMaker','newAirAvionics'].forEach(id=>document.getElementById(id).value='');document.getElementById('newAirOwned').checked=false;document.getElementById('newAirInstalled').checked=false;closeAddAircraft();setHangarView('all');renderAircraft();toast('Aeromobile aggiunto al tuo catalogo.');
+}
+renderAircraft();
 </script>
 </body></html>
