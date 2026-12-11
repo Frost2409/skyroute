@@ -136,6 +136,7 @@ main{max-width:980px;margin:0 auto;padding:24px 18px 30px}.eyebrow{font-size:10p
     <div class="hangar-tools">
       <div class="field"><label for="airTypeFilter">Categoria</label><select id="airTypeFilter" onchange="renderAircraft()"><option value="">Tutte le categorie</option><option>Aerei di linea</option><option>Aviazione generale</option><option>Business jet</option><option>Turboprop</option><option>Elicotteri</option><option>Militari</option></select></div>
       <div class="field"><label for="airDevFilter">Sviluppatore</label><select id="airDevFilter" onchange="renderAircraft()"><option value="">Tutti</option><option>Asobo / Microsoft</option><option>Terze parti</option><option>Personalizzato</option><option>Da verificare</option></select></div>
+      <div class="field"><label for="airEditionFilter">Edizione MSFS 2024</label><select id="airEditionFilter" onchange="renderAircraft()"><option value="">Tutte le edizioni</option><option>Standard</option><option>Deluxe</option><option>Premium Deluxe</option><option>Aviator</option><option>Da verificare</option></select></div>
       <div class="field"><label for="airOwnershipFilter">Disponibilità</label><select id="airOwnershipFilter" onchange="renderAircraft()"><option value="">Tutte</option><option value="owned">Di mia proprietà</option><option value="installed">Installati</option><option value="notowned">Non di mia proprietà</option></select></div>
       <div class="field"><label for="airSort">Ordina</label><select id="airSort" onchange="renderAircraft()"><option value="name">Nome A–Z</option><option value="name-desc">Nome Z–A</option><option value="favorites">Preferiti prima</option></select></div>
     </div>
@@ -196,13 +197,45 @@ function generatePlan(){const a=document.getElementById('aircraft').value, f=doc
 
 const AIRCRAFT_KEY='skyroute_aircraft_catalog_v1';
 const initialAircraft=[
- {id:'a78710',name:'787-10 Dreamliner',maker:'Boeing',type:'Aerei di linea',developer:'Da verificare',avionics:'Da verificare',source:'Voce iniziale dimostrativa',favorite:false,owned:false,installed:false,custom:false,flights:0},
- {id:'aa320neo',name:'A320neo',maker:'Airbus',type:'Aerei di linea',developer:'Da verificare',avionics:'Da verificare',source:'Voce iniziale dimostrativa',favorite:false,owned:false,installed:false,custom:false,flights:0},
- {id:'ac172',name:'Cessna 172 Skyhawk',maker:'Cessna',type:'Aviazione generale',developer:'Da verificare',avionics:'Da verificare',source:'Voce iniziale dimostrativa',favorite:false,owned:false,installed:false,custom:false,flights:0}
+ {id:'a78710',name:'787-10 Dreamliner',maker:'Boeing',type:'Aerei di linea',edition:'Premium Deluxe',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'aa320neo',name:'A320neo',maker:'Airbus',type:'Aerei di linea',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'ac172',name:'Cessna 172 Skyhawk',maker:'Cessna',type:'Aviazione generale',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'aa310',name:'A310-300',maker:'Airbus',type:'Aerei di linea',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'aa321lr',name:'A321LR',maker:'Airbus',type:'Aerei di linea',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'aa330',name:'A330 (varianti -200 / -300 / P2F)',maker:'Airbus',type:'Aerei di linea',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'aa400m',name:'A400M Atlas',maker:'Airbus',type:'Militari',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'ah125',name:'H125',maker:'Airbus Helicopters',type:'Elicotteri',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'archermidnight',name:'Midnight',maker:'Archer',type:'Aviazione generale',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'akingair350',name:'King Air 350i',maker:'Beechcraft',type:'Turboprop',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'bell407',name:'407',maker:'Bell',type:'Elicotteri',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'b737max8',name:'737 MAX 8',maker:'Boeing',type:'Aerei di linea',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'b7478i',name:'747-8i',maker:'Boeing',type:'Aerei di linea',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'cf18e',name:'F/A-18E',maker:'Boeing',type:'Militari',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'c152',name:'152',maker:'Cessna',type:'Aviazione generale',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'c208b',name:'208B Grand Caravan EX',maker:'Cessna',type:'Turboprop',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'cj4',name:'Citation CJ4',maker:'Cessna',type:'Business jet',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'sf50',name:'Vision SF50 VisionJet',maker:'Cirrus',type:'Business jet',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'tbm930',name:'TBM 930',maker:'Daher',type:'Turboprop',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'cl415',name:'CL-415',maker:'De Havilland Canada',type:'Turboprop',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0},
+ {id:'dhc6',name:'DHC-6 Twin Otter',maker:'De Havilland Canada',type:'Turboprop',edition:'Standard',developer:'Da verificare',avionics:'Da verificare',source:'Elenco ufficiale Microsoft Flight Simulator 2024',favorite:false,owned:false,installed:false,custom:false,flights:0}
 ];
 let aircraftCatalog=loadAircraft();
 let hangarView='all';
-function loadAircraft(){try{const saved=localStorage.getItem(AIRCRAFT_KEY);if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))return parsed}}catch(e){}return initialAircraft.map(a=>({...a}))}
+function loadAircraft(){
+ try{
+  const saved=localStorage.getItem(AIRCRAFT_KEY);
+  if(saved){
+   const parsed=JSON.parse(saved);
+   if(Array.isArray(parsed)){
+    const byId=new Map(parsed.map(a=>[a.id,a]));
+    const merged=initialAircraft.map(base=>({...base,...(byId.get(base.id)||{})}));
+    const known=new Set(initialAircraft.map(a=>a.id));
+    return [...merged,...parsed.filter(a=>!known.has(a.id))];
+   }
+  }
+ }catch(e){}
+ return initialAircraft.map(a=>({...a}));
+}
 function saveAircraft(){try{localStorage.setItem(AIRCRAFT_KEY,JSON.stringify(aircraftCatalog))}catch(e){toast('Impossibile salvare i dati nel browser.')}updateHangarStats()}
 function updateHangarStats(){
  const el=(id,v)=>{const n=document.getElementById(id);if(n)n.textContent=v};
@@ -217,18 +250,19 @@ function renderAircraft(){
  const q=(document.getElementById('airSearch')?.value||'').trim().toLowerCase();
  const type=document.getElementById('airTypeFilter')?.value||'';
  const dev=document.getElementById('airDevFilter')?.value||'';
+ const edition=document.getElementById('airEditionFilter')?.value||'';
  const own=document.getElementById('airOwnershipFilter')?.value||'';
  const sort=document.getElementById('airSort')?.value||'name';
  let rows=aircraftCatalog.filter(a=>{
   const match=[a.name,a.maker,a.type,a.developer,a.avionics].join(' ').toLowerCase().includes(q);
   const ownMatch=own===''||(own==='owned'&&a.owned)||(own==='installed'&&a.installed)||(own==='notowned'&&!a.owned);
-  return match&&(!type||a.type===type)&&(!dev||a.developer===dev)&&ownMatch&&(hangarView!=='favorites'||a.favorite);
+  return match&&(!type||a.type===type)&&(!dev||a.developer===dev)&&(!edition||a.edition===edition)&&ownMatch&&(hangarView!=='favorites'||a.favorite);
  });
  rows.sort((a,b)=>sort==='favorites'?(Number(b.favorite)-Number(a.favorite)||a.name.localeCompare(b.name)):sort==='name-desc'?b.name.localeCompare(a.name):a.name.localeCompare(b.name));
  document.getElementById('catalogResultCount').textContent=rows.length+' risultati';
  list.innerHTML=rows.length?rows.map(a=>`
   <article class="aircraft-card">
-   <div class="aircraft-top"><div style="display:flex;gap:12px;min-width:0"><div class="aircraft-symbol">✈</div><div><div class="aircraft-name">${escapeHTML(a.name)}</div><div class="aircraft-meta">${escapeHTML(a.maker||'Produttore non indicato')} · ${escapeHTML(a.type)}</div><div class="aircraft-meta">${escapeHTML(a.developer||'Sviluppatore da verificare')}</div></div></div>
+   <div class="aircraft-top"><div style="display:flex;gap:12px;min-width:0"><div class="aircraft-symbol">✈</div><div><div class="aircraft-name">${escapeHTML(a.name)}</div><div class="aircraft-meta">${escapeHTML(a.maker||'Produttore non indicato')} · ${escapeHTML(a.type)}</div><div class="aircraft-meta">${escapeHTML(a.developer||'Sviluppatore da verificare')}</div><div class="aircraft-meta">Edizione: ${escapeHTML(a.edition||'Da verificare')}</div></div></div>
    <button class="starbtn" aria-label="Preferito" onclick="toggleFavorite('${a.id}')">${a.favorite?'★':'☆'}</button></div>
    <div class="aircraft-tags"><span class="chip">${a.owned?'Di proprietà':'Proprietà non confermata'}</span><span class="chip">${a.installed?'Installato':'Installazione non confermata'}</span>${a.custom?'<span class="chip">Aggiunto da te</span>':''}</div>
    <div class="aircraft-actions"><button class="smallbtn" onclick="showAircraftDetail('${a.id}')">Scheda aeromobile</button><button class="smallbtn ${a.owned?'selected':''}" onclick="toggleAircraftFlag('${a.id}','owned')">${a.owned?'✓ Proprietà':'＋ Proprietà'}</button><button class="smallbtn ${a.installed?'selected':''}" onclick="toggleAircraftFlag('${a.id}','installed')">${a.installed?'✓ Installato':'＋ Installato'}</button></div>
@@ -248,10 +282,11 @@ function showAircraftDetail(id){
   <div class="detail-cell"><small>Sviluppatore add-on</small><b>${escapeHTML(a.developer||'Da verificare')}</b></div>
   <div class="detail-cell"><small>Avionica / FMS</small><b>${escapeHTML(a.avionics||'Da verificare')}</b></div>
   <div class="detail-cell"><small>Categoria</small><b>${escapeHTML(a.type)}</b></div>
+  <div class="detail-cell"><small>Edizione MSFS 2024</small><b>${escapeHTML(a.edition||'Da verificare')}</b></div>
   <div class="detail-cell"><small>Proprietà</small><b>${a.owned?'Sì':'Non confermata'}</b></div>
   <div class="detail-cell"><small>Installazione</small><b>${a.installed?'Sì':'Non confermata'}</b></div>
  </div>
- <div class="note">I dati prestazionali (dimensioni, motori, carburante, autonomia, velocità, quote e requisiti pista) saranno aggiunti solo dopo verifica della variante esatta dell'aeromobile. Non inseriamo valori stimati o inventati.</div>
+ <div class="note">Disponibilità per edizione ricavata dalla tabella ufficiale Microsoft. Sviluppatore e dati prestazionali (dimensioni, motori, carburante, autonomia, velocità, quote e requisiti pista) saranno completati solo dopo verifica della variante esatta. Non inseriamo valori stimati o inventati.</div>
  <button class="btn secondary" onclick="document.getElementById('aircraftDetail').style.display='none'">Chiudi scheda</button>`;
  box.scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -260,7 +295,7 @@ function closeAddAircraft(){document.getElementById('addAircraftPanel').style.di
 function saveNewAircraft(){
  const name=document.getElementById('newAirName').value.trim();if(!name){toast('Inserisci almeno il nome o modello.');return}
  const id='custom_'+Date.now();
- aircraftCatalog.push({id,name,maker:document.getElementById('newAirMaker').value.trim(),type:document.getElementById('newAirType').value,developer:document.getElementById('newAirDev').value,avionics:document.getElementById('newAirAvionics').value.trim()||'Da verificare',source:'Inserito manualmente dall’utente',favorite:false,owned:document.getElementById('newAirOwned').checked,installed:document.getElementById('newAirInstalled').checked,custom:true,flights:0});
+ aircraftCatalog.push({id,name,maker:document.getElementById('newAirMaker').value.trim(),type:document.getElementById('newAirType').value,edition:'Da verificare',developer:document.getElementById('newAirDev').value,avionics:document.getElementById('newAirAvionics').value.trim()||'Da verificare',source:'Inserito manualmente dall’utente',favorite:false,owned:document.getElementById('newAirOwned').checked,installed:document.getElementById('newAirInstalled').checked,custom:true,flights:0});
  saveAircraft();['newAirName','newAirMaker','newAirAvionics'].forEach(id=>document.getElementById(id).value='');document.getElementById('newAirOwned').checked=false;document.getElementById('newAirInstalled').checked=false;closeAddAircraft();setHangarView('all');renderAircraft();toast('Aeromobile aggiunto al tuo catalogo.');
 }
 renderAircraft();

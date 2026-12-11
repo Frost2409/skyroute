@@ -1,24 +1,12 @@
-SKYROUTE 0.4 — Hangar e catalogo locale
+SKYROUTE 0.4.3 – AGGIORNAMENTO HANGAR
 
-Carica il CONTENUTO di questa cartella nella radice del repository GitHub (non la cartella contenitore).
-
-File:
-- index.html
-- manifest.webmanifest
-- sw.js
-- README.txt
-- icons/icon-192.png
-- icons/icon-512.png
+Contenuto: index.html, sw.js, manifest e icone.
 
 Novità:
-- catalogo Hangar ricercabile e filtrabile;
-- preferiti;
-- stato proprietà/installazione modificabile;
-- aggiunta manuale di aeromobili;
-- schede con dati identificativi e campi tecnici da verificare;
-- salvataggio locale nel browser tramite localStorage.
+- Catalogo iniziale ampliato con aeromobili elencati nella FAQ ufficiale Microsoft Flight Simulator 2024.
+- Nuovo filtro per edizione (Standard, Deluxe, Premium Deluxe, Aviator).
+- Schede con indicazione dell'edizione e fonte generale Microsoft.
+- Migrazione sicura del catalogo locale: mantiene preferiti, proprietà, installazione e voci personalizzate già salvate.
+- I dati tecnici non verificati restano indicati come da verificare.
 
-Limiti attuali:
-- catalogo iniziale parziale e dimostrativo, non elenco completo di MSFS 2024;
-- nessuna sincronizzazione tra dispositivi: i dati locali restano sul dispositivo/browser in cui vengono inseriti;
-- non sono ancora presenti prestazioni tecniche certificate/verificate, conteggio automatico dei voli o collegamento al FMS.
+Installazione: sostituire i file del repository con quelli contenuti nello ZIP, mantenendo la cartella icons.
