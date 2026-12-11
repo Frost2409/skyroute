@@ -1,22 +1,9 @@
-SkyRoute 0.4.4 – Schede tecniche espandibili
+SKYROUTE 0.4.6 – PROFILI AEROMOBILI REALI
 
-Aggiornamenti:
-- Le schede tecniche si espandono direttamente dentro la scheda dell’aeromobile, verso il basso.
-- Nessuno scroll automatico e nessuna schermata separata.
-- Struttura tecnica completa predisposta per tutti gli aeromobili: motori, prestazioni, pesi, carburante, avionica, autopilota, sistemi e procedure.
-- I valori non verificati nel singolo aeromobile di MSFS 2024 sono esplicitamente indicati come da verificare: non vengono inventati o sostituiti con specifiche reali.
-- Conservati i dati personali già salvati nel catalogo locale.
+Questa versione mantiene la grafica e la struttura delle schede della 0.4.4.
+Le schede ora separano le specifiche pubbliche dell’aeromobile reale dalle caratteristiche ancora da verificare in Microsoft Flight Simulator 2024.
 
-Installazione: sostituire i file del repository con quelli inclusi, mantenendo la cartella icons, poi eseguire Commit changes.
+Caricamento: estrarre lo ZIP e sostituire su GitHub i file presenti nella root, mantenendo la cartella icons.
+Dopo il commit, se il telefono mostra la vecchia versione, aggiornare la cache della PWA.
 
-
-VERSIONE 0.4.5 – COMPILAZIONE PROFILI TECNICI
-- Grafica e comportamento delle schede invariati.
-- Profili identificativi e note specifiche inseriti per i 21 aeromobili già presenti.
-- Manuali MSFS pubblicati da Microsoft/partner usati dove disponibili.
-- I valori prestazionali o le funzioni non verificabili sulla specifica build restano esplicitamente indicati come non pubblicati/non verificati: non sono stati inventati né sostituiti con dati dell'aereo reale.
-- Cache PWA aggiornata a v0-4-5.
-
-Documentazione consultata:
-https://www.flightsimulator.com/aircraft-manuals/
-https://flightsimulator.zendesk.com/hc/en-us/articles/12702272798364-Microsoft-Flight-Simulator-2024-FAQ
+Nota: le specifiche sono indicative e possono variare per variante, anno, motorizzazione e allestimento. Non sono dati per l’impiego di aeromobili reali. I dettagli militari/armamenti non sono inclusi.
