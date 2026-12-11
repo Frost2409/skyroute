@@ -137,7 +137,7 @@ main{max-width:980px;margin:0 auto;padding:24px 18px 30px}.eyebrow{font-size:10p
       <div class="field"><label for="airTypeFilter">Categoria</label><select id="airTypeFilter" onchange="renderAircraft()"><option value="">Tutte le categorie</option><option>Aerei di linea</option><option>Aviazione generale</option><option>Business jet</option><option>Turboprop</option><option>Elicotteri</option><option>Militari</option></select></div>
       <div class="field"><label for="airDevFilter">Sviluppatore</label><select id="airDevFilter" onchange="renderAircraft()"><option value="">Tutti</option><option>Asobo / Microsoft</option><option>Terze parti</option><option>Personalizzato</option><option>Da verificare</option></select></div>
       <div class="field"><label for="airOwnershipFilter">Disponibilità</label><select id="airOwnershipFilter" onchange="renderAircraft()"><option value="">Tutte</option><option value="owned">Di mia proprietà</option><option value="installed">Installati</option><option value="notowned">Non di mia proprietà</option></select></div>
-      <div class="field"><label for="airSort">Ordina</label><select id="airSort" onchange="renderAircraft()"><option value="name">Nome A–Z</option><option value="favorites">Preferiti prima</option></select></div>
+      <div class="field"><label for="airSort">Ordina</label><select id="airSort" onchange="renderAircraft()"><option value="name">Nome A–Z</option><option value="name-desc">Nome Z–A</option><option value="favorites">Preferiti prima</option></select></div>
     </div>
     <div class="aircraft-actions">
       <button class="smallbtn selected" id="showAllBtn" onclick="setHangarView('all')">Tutti</button>
@@ -224,7 +224,7 @@ function renderAircraft(){
   const ownMatch=own===''||(own==='owned'&&a.owned)||(own==='installed'&&a.installed)||(own==='notowned'&&!a.owned);
   return match&&(!type||a.type===type)&&(!dev||a.developer===dev)&&ownMatch&&(hangarView!=='favorites'||a.favorite);
  });
- rows.sort((a,b)=>sort==='favorites'?(Number(b.favorite)-Number(a.favorite)||a.name.localeCompare(b.name)):a.name.localeCompare(b.name));
+ rows.sort((a,b)=>sort==='favorites'?(Number(b.favorite)-Number(a.favorite)||a.name.localeCompare(b.name)):sort==='name-desc'?b.name.localeCompare(a.name):a.name.localeCompare(b.name));
  document.getElementById('catalogResultCount').textContent=rows.length+' risultati';
  list.innerHTML=rows.length?rows.map(a=>`
   <article class="aircraft-card">
