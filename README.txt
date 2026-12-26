@@ -11,3 +11,11 @@ Nota: le specifiche sono indicative e possono variare per variante, anno, motori
 
 
 Versione 0.4.7: preferenze globali delle unità nel Profilo (velocità, distanza, altitudine, dimensioni, peso e carburante). Conversione automatica in visualizzazione delle schede tecniche; le unità dei campi FMS e delle statistiche sono aggiornate in base alle preferenze. I dati tecnici di base restano invariati. Valori di velocità pubblicati solo in Mach sono sostituiti da una nota che chiarisce la dipendenza da quota e condizioni atmosferiche, senza mostrare Mach come unità principale. Cache PWA aggiornata.
+
+
+SKYROUTE 0.5.0 — PIANIFICATORE ROTTE
+- Creazione manuale di una sequenza aeroporto-partenza / waypoint / aeroporto-destinazione.
+- Copia della sequenza e salvataggio locale dei piani.
+- Guida introduttiva per Airbus MCDU, Boeing FMC/CDU, Garmin e FMS/GPS generico.
+- La generazione automatica con aerovie, SID/STAR, distanze e validazione richiede ancora un database aeronautico: non è inclusa in questa versione.
+- Le procedure variano per variante e add-on; verificare sempre nel simulatore. Funzione per simulazione, non per navigazione reale.

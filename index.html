@@ -97,23 +97,35 @@ main{max-width:980px;margin:0 auto;padding:24px 18px 30px}.eyebrow{font-size:10p
       <div class="field"><label for="from">Partenza · ICAO o nome</label><input id="from" placeholder="Es. LIMC / Milano Malpensa"></div>
       <div class="field"><label for="to">Destinazione · ICAO o nome</label><input id="to" placeholder="Es. EGLL / London Heathrow"></div>
     </div>
-    <div class="note">La rotta automatica sarà realistica: utilizzerà aerovie, waypoint e procedure disponibili e compatibili. I dati dimostrativi di questa anteprima non sono ancora collegati a un database operativo.</div>
-    <button class="btn" onclick="generatePlan()">Genera proposta di rotta</button>
+    <div class="note">La creazione della rotta è attiva in modalità manuale: inserisci i waypoint intermedi, se ne hai. SkyRoute ordina i punti e prepara la stringa da riportare nel sistema di navigazione. Non dispone ancora di un database aeronautico per proporre e validare automaticamente aerovie, SID e STAR.</div>
+    <div class="field"><label for="routeWaypoints">Waypoint intermedi (facoltativi, separati da spazi o virgole)</label><input id="routeWaypoints" placeholder="Es. TOP oppure TOP DCT NAPSA"></div>
+    <div class="field"><label for="fmsSystem">Sistema di navigazione</label><select id="fmsSystem"><option value="auto">Rileva dall'aeromobile</option><option value="airbus">Airbus · MCDU</option><option value="boeing">Boeing · FMC/CDU</option><option value="garmin">Garmin · G1000/G3000</option><option value="generic">Altro FMS / GPS</option></select></div>
+    <button class="btn" onclick="generatePlan()">Crea la mia rotta</button>
   </div>
   <div class="card" id="proposal" style="display:none">
-    <div class="sectionhead" style="margin-top:0"><h2>02 · Proposta di volo</h2><span class="chip">Anteprima dimostrativa</span></div>
+    <div class="sectionhead" style="margin-top:0"><h2>02 · Piano di volo</h2><span class="chip">Rotta manuale</span></div>
     <div class="route-line"><svg viewBox="0 0 600 180" preserveAspectRatio="none"><path d="M55 125 C145 20 230 160 310 85 S455 20 545 55" stroke="#ed4caa" stroke-width="3" fill="none" stroke-dasharray="7 7"/><circle cx="55" cy="125" r="7" fill="#fff"/><circle cx="545" cy="55" r="7" fill="#fff"/><text x="55" y="150" fill="#fff" font-size="12">DEP</text><text x="545" y="37" fill="#fff" font-size="12" text-anchor="end">ARR</text></svg></div>
     <div class="route-summary">
       <div class="stat"><strong>— <span id="routeDistanceUnit">NM</span></strong><small>Distanza</small></div>
       <div class="stat"><strong>—</strong><small>Waypoints</small></div>
       <div class="stat"><strong>—</strong><small>Durata stimata</small></div>
     </div>
+    <div class="card" style="margin-top:14px;background:#0b0d11">
+      <div class="sectionhead" style="margin-top:0"><h2>Sequenza rotta</h2><span class="chip" id="routeSystemLabel">FMS</span></div>
+      <div id="routeSequence" style="font-weight:700;line-height:1.9;overflow-wrap:anywhere">—</div>
+      <div class="field" style="margin-top:12px"><label for="routeExport">Formato da riportare nel simulatore</label><textarea id="routeExport" rows="3" readonly></textarea></div>
+      <div class="aircraft-actions"><button class="btn secondary" onclick="copyRoute()">Copia rotta</button><button class="btn secondary" onclick="saveRoutePlan()">Salva piano</button></div>
+    </div>
+    <div class="card" style="margin-top:14px;background:#0b0d11">
+      <div class="sectionhead" style="margin-top:0"><h2>Guida per il tuo aeromobile</h2><span class="chip" id="guideSystemLabel">FMS</span></div>
+      <div id="fmsGuide" class="note">La guida verrà preparata dopo la creazione della rotta.</div>
+    </div>
     <div class="field"><label for="altitude">Quota di crociera (<span id="fmsAltitudeUnit">ft</span>)</label><input id="altitude" type="number" value="36000"></div>
     <div class="field"><label for="speed">Velocità di crociera (<span id="fmsSpeedUnit">kt</span>)</label><input id="speed" type="number" value="450"></div>
     <div class="field"><label for="fuel">Carburante pianificato (<span id="fmsMassUnit">kg</span>)</label><input id="fuel" type="number" value="18000"></div>
-    <div class="note">Il controllo intelligente sarà sviluppato per verificare coerenza di quota, velocità, carburante e vincoli dei waypoint. I valori qui mostrati sono solo segnaposto e non costituiscono una raccomandazione.</div>
-    <button class="btn secondary" onclick="toast('Modifiche della bozza aggiornate.')">Salva modifiche</button>
-    <button class="btn gold" style="margin-left:7px" onclick="toast('Anteprima: conferma e guida FMS saranno implementate nel prossimo passaggio.')">Conferma piano</button>
+    <div class="note">Quota, velocità e carburante restano modificabili, ma non vengono ancora calcolati automaticamente in base all'aeromobile. Verifica sempre i valori e la rotta nel simulatore. Funzione destinata esclusivamente alla simulazione.</div>
+    <button class="btn secondary" onclick="saveRoutePlan()">Salva piano</button>
+    <button class="btn gold" style="margin-left:7px" onclick="toast('Piano pronto per l’inserimento manuale nel sistema di navigazione.')">Conferma piano</button>
   </div>
 </section>
 
@@ -210,6 +222,48 @@ function generatePlan(){const a=document.getElementById('aircraft').value, f=doc
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='hangar')renderAircraft()}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2600)}
 function generatePlan(){const a=document.getElementById('aircraft').value, f=document.getElementById('from').value.trim(), t=document.getElementById('to').value.trim();if(!a||!f||!t){toast('Seleziona un aeromobile e inserisci partenza e destinazione.');return}document.getElementById('proposal').style.display='block';toast('Bozza creata: i calcoli reali saranno collegati successivamente.');document.getElementById('proposal').scrollIntoView({behavior:'smooth',block:'start'})}
+
+
+const ROUTE_PLANS_KEY='skyroute_route_plans_v1';
+let activeRoutePlan=null;
+function detectFmsSystem(aircraft){
+ const a=(aircraft||'').toLowerCase();
+ if(a.includes('airbus')||a.includes('a320')||a.includes('a330')||a.includes('a310')||a.includes('a321'))return 'airbus';
+ if(a.includes('boeing')||a.includes('737')||a.includes('747')||a.includes('787'))return 'boeing';
+ if(a.includes('cessna')||a.includes('172')||a.includes('152')||a.includes('tbm')||a.includes('king air')||a.includes('visionjet'))return 'garmin';
+ return 'generic';
+}
+function fmsSystemName(system){return ({airbus:'Airbus MCDU',boeing:'Boeing FMC/CDU',garmin:'Garmin G1000/G3000',generic:'FMS / GPS'})[system]||'FMS';}
+function fmsGuideText(system,route){
+ const safe=escapeHTML(route);
+ if(system==='airbus')return `<b>Airbus · MCDU</b><ol><li>Apri la pagina <b>INIT</b> e inserisci gli aeroporti di partenza e destinazione nei campi previsti.</li><li>Apri <b>F-PLN</b> e verifica la sequenza dei punti.</li><li>Inserisci i waypoint intermedi uno alla volta, usando le funzioni di inserimento disponibili sulla variante.</li><li>Controlla la rotta sulla ND e verifica eventuali discontinuità prima di attivare il piano.</li></ol><div class="note">Sequenza preparata: <b>${safe}</b>. Le pagine e i comandi possono variare in base alla versione Airbus installata.</div>`;
+ if(system==='boeing')return `<b>Boeing · FMC/CDU</b><ol><li>Apri la pagina <b>RTE</b> del CDU.</li><li>Inserisci origine e destinazione nei campi <b>ORIGIN</b> e <b>DEST</b>.</li><li>Inserisci i waypoint intermedi nella pagina rotta, rispettando l'ordine della sequenza.</li><li>Verifica la rotta sulla mappa ND e controlla eventuali discontinuità o punti non riconosciuti.</li><li>Attiva/inizializza la rotta solo dopo averla verificata secondo la guida dell'aeromobile.</li></ol><div class="note">Sequenza preparata: <b>${safe}</b>. Le pagine possono differire tra 737, 747, 787 e add-on di terze parti.</div>`;
+ if(system==='garmin')return `<b>Garmin · G1000/G3000</b><ol><li>Apri la pagina Flight Plan.</li><li>Crea un nuovo piano e imposta l'aeroporto di partenza e quello di destinazione.</li><li>Aggiungi i waypoint intermedi nell'ordine indicato.</li><li>Controlla la mappa e verifica che tutti i punti siano riconosciuti dal database del simulatore.</li></ol><div class="note">Sequenza preparata: <b>${safe}</b>. I menu cambiano in base al modello Garmin e all'aeromobile.</div>`;
+ return `<b>Altro FMS / GPS</b><ol><li>Apri la funzione Flight Plan o Route del sistema di navigazione.</li><li>Imposta partenza e destinazione.</li><li>Aggiungi i waypoint intermedi nell'ordine indicato.</li><li>Verifica la rotta sulla mappa e consulta il manuale specifico dell'aeromobile.</li></ol><div class="note">Sequenza preparata: <b>${safe}</b>. Seleziona il sistema corretto per ottenere istruzioni più specifiche.</div>`;
+}
+function generatePlan(){
+ const aircraft=document.getElementById('aircraft').value,from=document.getElementById('from').value.trim().toUpperCase(),to=document.getElementById('to').value.trim().toUpperCase();
+ if(!aircraft||!from||!to){toast('Seleziona un aeromobile e inserisci partenza e destinazione.');return}
+ const raw=document.getElementById('routeWaypoints').value.trim();
+ const waypoints=raw?raw.split(/[\s,;]+/).map(x=>x.trim().toUpperCase()).filter(Boolean):[];
+ const points=[from,...waypoints,to];
+ const chosen=document.getElementById('fmsSystem').value;
+ const system=chosen==='auto'?detectFmsSystem(aircraft):chosen;
+ activeRoutePlan={aircraft,from,to,waypoints,points,system,createdAt:new Date().toISOString()};
+ document.getElementById('proposal').style.display='block';
+ document.getElementById('routeSequence').textContent=points.join('  →  ');
+ document.getElementById('routeExport').value=points.join(' ');
+ document.getElementById('routeSystemLabel').textContent=fmsSystemName(system);
+ document.getElementById('guideSystemLabel').textContent=fmsSystemName(system);
+ document.getElementById('fmsGuide').innerHTML=fmsGuideText(system,points.join(' → '));
+ document.getElementById('proposal').scrollIntoView({behavior:'smooth',block:'start'});
+ toast('Rotta creata. Ora puoi copiarla e consultare la guida FMS.');
+}
+function copyRoute(){const el=document.getElementById('routeExport');if(!el||!el.value){toast('Crea prima una rotta.');return}el.select();el.setSelectionRange(0,el.value.length);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(el.value).then(()=>toast('Rotta copiata.')).catch(()=>{document.execCommand('copy');toast('Rotta copiata.')})}else{document.execCommand('copy');toast('Rotta copiata.')}}
+function saveRoutePlan(){
+ if(!activeRoutePlan){toast('Crea prima una rotta.');return}
+ try{const saved=JSON.parse(localStorage.getItem(ROUTE_PLANS_KEY)||'[]');saved.unshift({...activeRoutePlan,altitude:document.getElementById('altitude')?.value||'',speed:document.getElementById('speed')?.value||'',fuel:document.getElementById('fuel')?.value||''});localStorage.setItem(ROUTE_PLANS_KEY,JSON.stringify(saved.slice(0,50)));toast('Piano salvato su questo dispositivo.')}catch(e){toast('Non è stato possibile salvare il piano nel browser.')}
+}
 
 const AIRCRAFT_KEY='skyroute_aircraft_catalog_v1';
 const initialAircraft=[
